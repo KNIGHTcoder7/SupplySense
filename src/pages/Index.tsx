@@ -10,7 +10,7 @@ import StockOptimization from "@/components/StockOptimization";
 import { Package, TrendingUp, AlertTriangle, BarChart3, Sun, Moon, Plus, Palette } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
-import { useNavigate, Link, useLocation } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import ProductDialog from "@/components/ProductDialog";
 
 const fetchProducts = async (): Promise<Product[]> => {
@@ -103,7 +103,6 @@ const Index = () => {
   }, []);
 
   if (showLanding) {
-    const location = useLocation();
     return (
       <div className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden" style={{ background: "linear-gradient(135deg, #0072CE 0%, #FFB81C 100%)" }}>
         {/* SVG Ellipse Overlay for Soft Organic Shape */}

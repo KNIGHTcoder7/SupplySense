@@ -1,9 +1,12 @@
+import os
 import pymongo
 from datetime import datetime, timedelta
 import random
 
-client = pymongo.MongoClient("mongodb://localhost:27017/")
-db = client["inventory_db"]
+MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017/")
+MONGO_DB = os.getenv("MONGO_DB", "inventory_db")
+client = pymongo.MongoClient(MONGO_URI)
+db = client[MONGO_DB]
 
 # Sample Suppliers
 db.suppliers.insert_many([

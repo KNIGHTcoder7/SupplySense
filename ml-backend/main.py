@@ -1,5 +1,6 @@
 from fastapi import FastAPI, UploadFile, File, Request, HTTPException, Body
 from pydantic import BaseModel
+import os
 import numpy as np
 import pandas as pd
 from pymongo import MongoClient
@@ -14,10 +15,11 @@ app = FastAPI()
 
 print("main.py loaded")
 
-# MongoDB setup
-MONGO_URI = "mongodb://localhost:27017"
+# MongoDB setup (supports local MongoDB and MongoDB Atlas via MONGO_URI env var)
+MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
+MONGO_DB = os.getenv("MONGO_DB", "inventory_db")
 client = MongoClient(MONGO_URI)
-db = client["inventory_db"]
+db = client[MONGO_DB]
 products_collection = db["products"]
 suppliers_collection = db["suppliers"]
 purchase_orders_collection = db["purchase_orders"]
@@ -27,10 +29,13 @@ shipments_collection = db["shipments"]
 orders_collection = db["orders"]
 deliveries_collection = db["deliveries"]
 
+cors_origins_env = os.getenv("CORS_ORIGINS", "*")
+cors_origins = [origin.strip() for origin in cors_origins_env.split(",") if origin.strip()] or ["*"]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Or ["http://localhost:8080"] for more security
-    allow_credentials=True,
+    allow_origins=cors_origins,
+    allow_credentials=cors_origins != ["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -761,4 +766,5 @@ def health():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8003) 
+    port = int(os.getenv("PORT", "8000"))
+    uvicorn.run(app, host="0.0.0.0", port=port)

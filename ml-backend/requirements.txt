@@ -4,5 +4,7 @@ scikit-learn
 pandas
 numpy
 pymongo
+dnspython
+openpyxl
 pydantic
-python-multipart 
+python-multipart
